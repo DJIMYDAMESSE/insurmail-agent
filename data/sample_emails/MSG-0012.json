@@ -1,0 +1,10 @@
+{
+  "id": "MSG-0012",
+  "from_name": "Hugo Faure",
+  "from_email": "hugo.faure@example.com",
+  "subject": "Question sur mes garanties",
+  "received_at": "2026-12-16T13:25:00",
+  "body": "Bonjour,\n\nPourriez-vous m'indiquer si mes garanties couvrent les dommages causés par mon chien chez un voisin ? Je voudrais simplement me renseigner avant de partir en vacances.\n\nHugo Faure",
+  "attachments": [],
+  "expected_category": "autre"
+}

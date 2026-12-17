@@ -1,0 +1,10 @@
+{
+  "id": "MSG-0009",
+  "from_name": "Inès Garcia",
+  "from_email": "ines.garcia@example.net",
+  "subject": "Mutuelle santé pour ma famille",
+  "received_at": "2026-12-16T08:55:00",
+  "body": "Bonjour,\n\nNous sommes une famille de quatre personnes et nous cherchons une complémentaire santé. Pourriez-vous nous faire un devis avec une bonne couverture optique et dentaire ?\n\nBien à vous,\nInès Garcia",
+  "attachments": [],
+  "expected_category": "devis"
+}

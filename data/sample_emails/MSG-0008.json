@@ -1,0 +1,12 @@
+{
+  "id": "MSG-0008",
+  "from_name": "Marc Dubois",
+  "from_email": "marc.dubois@example.com",
+  "subject": "Changement de RIB",
+  "received_at": "2026-12-15T15:40:00",
+  "body": "Bonjour,\n\nJ'ai changé de banque. Merci de prélever désormais mes cotisations sur le compte FR76 3000 6000 0112 3456 7890 189.\n\nContrat SAN-2022-009871.\n\nMarc Dubois",
+  "attachments": [
+    "RIB.pdf"
+  ],
+  "expected_category": "autre"
+}

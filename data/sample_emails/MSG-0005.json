@@ -1,0 +1,10 @@
+{
+  "id": "MSG-0005",
+  "from_name": "Nadia Haddad",
+  "from_email": "nadia.haddad@example.com",
+  "subject": "Attestation d'assurance pour ma bailleuse",
+  "received_at": "2026-12-15T08:05:00",
+  "body": "Bonjour,\n\nMa propriétaire me demande une attestation d'assurance habitation pour l'année 2027. Pourriez-vous me l'envoyer ?\n\nMerci,\nNadia Haddad",
+  "attachments": [],
+  "expected_category": "attestation"
+}

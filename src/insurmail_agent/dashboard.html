@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InsurMail Agent – Validation</title>
+<style>
+  :root { --bg:#f5f7fb; --card:#fff; --ink:#1d2533; --muted:#667085; --line:#e4e8f0;
+          --blue:#2459d6; --green:#18794e; --red:#c2372f; --amber:#b25e09; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:#14213d; color:#fff; padding:16px 28px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0; flex:1; }
+  header input { padding:8px 10px; border-radius:6px; border:0; width:220px; }
+  button { cursor:pointer; border:0; border-radius:6px; padding:8px 14px; font-weight:600; font-size:13px; }
+  .primary { background:var(--blue); color:#fff; } .ok { background:var(--green); color:#fff; }
+  .ko { background:#fff; color:var(--red); border:1px solid var(--red); } .ghost { background:#fff; color:var(--ink); border:1px solid var(--line); }
+  main { max-width:1180px; margin:0 auto; padding:24px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:12px; margin-bottom:24px; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .kpi .v { font-size:24px; font-weight:700; } .kpi .l { font-size:12px; color:var(--muted); margin-top:2px; }
+  h2 { font-size:16px; margin:28px 0 12px; }
+  .action { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:12px; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .tag { font-size:11px; font-weight:700; padding:3px 8px; border-radius:20px; text-transform:uppercase; letter-spacing:.03em; }
+  .r-eleve { background:#fde8e7; color:var(--red); } .r-moyen { background:#fff1de; color:var(--amber); } .r-faible { background:#e3f4ea; color:var(--green); }
+  .cat { background:#e8eefc; color:var(--blue); }
+  .muted { color:var(--muted); font-size:13px; }
+  textarea { width:100%; min-height:150px; margin:10px 0; padding:10px; border:1px solid var(--line); border-radius:8px; font:13px/1.5 inherit; font-family:inherit; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:13px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { background:#f0f3f9; font-size:12px; color:var(--muted); }
+  .empty { padding:18px; background:var(--card); border:1px dashed var(--line); border-radius:10px; color:var(--muted); }
+  #msg { margin-left:auto; font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>InsurMail Agent · file de validation</h1>
+  <input id="key" type="password" placeholder="Clé gestionnaire (X-API-Key)">
+  <button class="primary" onclick="saveKey()">Se connecter</button>
+  <button class="ghost" onclick="runInbox()">Traiter la boîte de réception</button>
+</header>
+<main>
+  <div class="row"><span class="muted" id="who"></span><span id="msg"></span></div>
+  <section class="kpis" id="kpis"></section>
+
+  <h2>Réponses en attente de validation</h2>
+  <div id="pending"></div>
+
+  <h2>Mails traités</h2>
+  <div id="emails"></div>
+
+  <h2>Journal d'audit <span class="muted" id="chain"></span></h2>
+  <div id="audit"></div>
+</main>
+<script>
+let KEY = "";
+try { KEY = localStorage.getItem("insurmail_key") || ""; } catch (e) {}
+document.getElementById("key").value = KEY;
+
+function saveKey() {
+  KEY = document.getElementById("key").value.trim();
+  try { localStorage.setItem("insurmail_key", KEY); } catch (e) {}
+  refresh();
+}
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function flash(text, ok = true) {
+  const el = document.getElementById("msg"); el.textContent = text; el.style.color = ok ? "#18794e" : "#c2372f";
+  setTimeout(() => el.textContent = "", 4000);
+}
+async function api(path, opts = {}) {
+  const res = await fetch(path, { ...opts, headers: { "Content-Type": "application/json", "X-API-Key": KEY, ...(opts.headers || {}) } });
+  if (!res.ok) throw new Error((await res.json().catch(() => ({}))).detail || res.statusText);
+  return res.json();
+}
+async function runInbox() {
+  try { const r = await api("/process-inbox", { method: "POST" }); flash(r.traites + " mail(s) traité(s)"); refresh(); }
+  catch (e) { flash(e.message, false); }
+}
+async function decide(id, kind) {
+  const body = document.getElementById("draft-" + id)?.value;
+  const payload = kind === "approve" ? { body } : { comment: prompt("Motif du refus ?") || "" };
+  try { await api(`/actions/${id}/${kind}`, { method: "POST", body: JSON.stringify(payload) });
+        flash(kind === "approve" ? "Réponse validée et envoyée" : "Réponse refusée"); refresh(); }
+  catch (e) { flash(e.message, false); }
+}
+const LABELS = { eleve: "élevé", moyen: "moyen", faible: "faible", sinistre: "sinistre", devis: "devis",
+  reclamation: "réclamation", resiliation: "résiliation", attestation: "attestation", autre: "autre" };
+const lbl = k => LABELS[k] || k;
+function kpi(v, l) { return `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`; }
+
+async function refresh() {
+  if (!KEY) { document.getElementById("who").textContent = "Saisissez une clé gestionnaire (démo : demo-key)."; return; }
+  try {
+    const [m, pending, emails, audit] = await Promise.all([
+      api("/metrics"), api("/actions?status=en_attente"), api("/emails"), api("/audit?limit=30")]);
+    document.getElementById("who").textContent = "Connecté";
+    document.getElementById("kpis").innerHTML =
+      kpi(m.mails_traites, "mails traités") +
+      kpi(m.temps_gagne_h + " h", "temps gagné estimé") +
+      kpi(m.cout_total_eur.toFixed(4) + " €", "coût LLM total") +
+      kpi(m.tokens_total, "tokens consommés") +
+      kpi(m.mails_avec_anomalie, "mails avec anomalie") +
+      kpi(m.donnees_personnelles_masquees, "données perso. masquées") +
+      kpi(m.taux_acceptation_brouillons === null ? "–" : Math.round(m.taux_acceptation_brouillons * 100) + " %", "brouillons acceptés");
+
+    document.getElementById("pending").innerHTML = pending.length ? pending.map(a => `
+      <div class="action">
+        <div class="row">
+          <span class="tag r-${a.risk}">risque ${lbl(a.risk)}</span><span class="tag cat">${esc(lbl(a.category))}</span>
+          <strong>${esc(a.subject)}</strong><span class="muted">→ ${esc(a.recipient)}</span>
+        </div>
+        <div class="muted" style="margin-top:6px">${a.reasons.map(esc).join(" · ")}</div>
+        <textarea id="draft-${a.id}">${esc(a.draft_body)}</textarea>
+        <div class="row">
+          <button class="ok" onclick="decide(${a.id}, 'approve')">Valider et envoyer</button>
+          <button class="ko" onclick="decide(${a.id}, 'reject')">Refuser</button>
+        </div>
+      </div>`).join("") : `<div class="empty">Aucune réponse en attente.</div>`;
+
+    document.getElementById("emails").innerHTML = emails.length ? `<table><tr><th>Type</th><th>Résumé</th><th>Contrat</th>
+      <th>Confiance</th><th>Contrôles qualité</th><th>Pièces classées</th></tr>` + emails.map(e => `<tr>
+      <td><span class="tag cat">${esc(lbl(e.category))}</span></td><td>${esc(e.summary)}</td>
+      <td>${esc(e.data.numero_contrat || "–")}</td><td>${Math.round(e.confidence * 100)} %</td>
+      <td>${e.quality_issues.length ? e.quality_issues.map(esc).join("<br>") : "✓"}</td>
+      <td>${e.filed_paths.length}</td></tr>`).join("") + `</table>` : `<div class="empty">Aucun mail traité.</div>`;
+
+    document.getElementById("chain").textContent = audit.integre ? "· chaîne d'empreintes intègre ✓" : "· ALERTE : journal modifié";
+    document.getElementById("audit").innerHTML = `<table><tr><th>Date</th><th>Acteur</th><th>Événement</th><th>Détails</th></tr>` +
+      audit.evenements.map(a => `<tr><td>${esc(a.ts)}</td><td>${esc(a.actor)}</td><td>${esc(a.event)}</td>
+      <td class="muted">${esc(JSON.stringify(a.details))}</td></tr>`).join("") + `</table>`;
+  } catch (e) { document.getElementById("who").textContent = "Erreur : " + e.message; }
+}
+refresh();
+</script>
+</body>
+</html>

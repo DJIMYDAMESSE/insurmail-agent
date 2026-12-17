@@ -1,0 +1,12 @@
+{
+  "id": "MSG-0003",
+  "from_name": "Sophie Leroy",
+  "from_email": "sophie.leroy@example.com",
+  "subject": "Réclamation - remboursement toujours pas reçu",
+  "received_at": "2026-12-14T11:45:00",
+  "body": "Madame, Monsieur,\n\nC'est la troisième relance que je vous adresse. Mon sinistre auto a été accepté il y a deux mois et je n'ai toujours pas reçu le remboursement de 1 800 €. C'est inadmissible.\n\nContrat AUT-2024-118930.\n\nSans réponse sous huit jours, je saisirai le médiateur de l'assurance.\n\nSophie Leroy",
+  "attachments": [
+    "courrier_acceptation.pdf"
+  ],
+  "expected_category": "reclamation"
+}

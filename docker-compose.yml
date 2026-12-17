@@ -1,0 +1,25 @@
+services:
+  agent:
+    build: .
+    env_file: .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./output:/app/output
+
+  n8n:
+    image: n8nio/n8n:latest
+    ports:
+      - "5678:5678"
+    environment:
+      - INSURMAIL_URL=http://agent:8000
+      - INSURMAIL_SERVICE_KEY=${SERVICE_KEY}
+      - TEAM_MAILBOX=gestionnaires@votre-cabinet.fr
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      - agent
+
+volumes:
+  n8n_data:

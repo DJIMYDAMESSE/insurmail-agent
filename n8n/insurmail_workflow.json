@@ -1,0 +1,189 @@
+{
+  "name": "InsurMail Agent – traitement du courrier entrant",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {
+          "foldersToInclude": [
+            "inbox"
+          ]
+        },
+        "options": {}
+      },
+      "id": "eca0340e-183b-4187-b9ca-52108d8fd939",
+      "name": "Nouveau mail Outlook",
+      "type": "n8n-nodes-base.microsoftOutlookTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Transforme le mail Outlook en payload pour l'API InsurMail Agent\nconst m = $json;\nconst sender = (m.from && m.from.emailAddress) || {};\nconst html = (m.body && m.body.content) || m.bodyPreview || '';\nconst text = html.replace(/<br\\s*\\/?>/gi, '\\n').replace(/<\\/p>/gi, '\\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim();\nreturn [{ json: {\n  id: m.id,\n  from_name: sender.name || '',\n  from_email: sender.address || '',\n  subject: m.subject || '',\n  body: text,\n  received_at: m.receivedDateTime,\n  attachments: []\n}}];"
+      },
+      "id": "79f3e3e3-4791-4765-8e2b-bfb099508ce7",
+      "name": "Préparer le mail",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.INSURMAIL_URL }}/process",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $env.INSURMAIL_SERVICE_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "6da75454-1a5d-4e46-8fb6-630c937dffc7",
+      "name": "Analyser avec l'agent IA",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "8dd43c8d-42de-423b-aae2-1882ad84fe1c",
+              "leftValue": "={{ $json.risque }}",
+              "rightValue": "eleve",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "6d8c7c0d-0e40-476b-9fc3-8a50162069fc",
+      "name": "Risque élevé ?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "toRecipients": "={{ $env.TEAM_MAILBOX }}",
+        "subject": "=[À valider en priorité] {{ $json.category }} – {{ $json.email_id }}",
+        "bodyContent": "=Un brouillon à risque élevé attend votre validation.\n\nRésumé : {{ $json.summary }}\nContrôles : {{ $json.quality_issues.join(', ') || 'OK' }}\n\nTableau de bord : {{ $env.INSURMAIL_URL }}",
+        "additionalFields": {}
+      },
+      "id": "979fbec8-cfad-45ac-b99d-c6678ddf32e8",
+      "name": "Alerter les gestionnaires",
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        960,
+        -100
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "82f8e8b8-7058-4c3b-b22b-977c3fe1289f",
+      "name": "File de validation standard",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        960,
+        100
+      ]
+    }
+  ],
+  "connections": {
+    "Nouveau mail Outlook": {
+      "main": [
+        [
+          {
+            "node": "Préparer le mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer le mail": {
+      "main": [
+        [
+          {
+            "node": "Analyser avec l'agent IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyser avec l'agent IA": {
+      "main": [
+        [
+          {
+            "node": "Risque élevé ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Risque élevé ?": {
+      "main": [
+        [
+          {
+            "node": "Alerter les gestionnaires",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "File de validation standard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

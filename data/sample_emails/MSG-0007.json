@@ -1,0 +1,13 @@
+{
+  "id": "MSG-0007",
+  "from_name": "Élodie Fournier",
+  "from_email": "elodie.fournier@example.org",
+  "subject": "Cambriolage de notre maison",
+  "received_at": "2026-12-15T12:10:00",
+  "body": "Bonjour,\n\nNotre maison a été cambriolée pendant le week-end du 13 décembre 2026. Les voleurs ont emporté un ordinateur, des bijoux et une télévision, pour un montant estimé à 7 900 €. Nous avons déposé plainte au commissariat.\n\nNous n'avons pas notre numéro de contrat sous la main.\n\nÉlodie Fournier",
+  "attachments": [
+    "depot_de_plainte.pdf",
+    "facture_tv.pdf"
+  ],
+  "expected_category": "sinistre"
+}

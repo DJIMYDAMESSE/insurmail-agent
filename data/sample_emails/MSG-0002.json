@@ -1,0 +1,10 @@
+{
+  "id": "MSG-0002",
+  "from_name": "Julien Bernard",
+  "from_email": "j.bernard@example.org",
+  "subject": "Demande de devis assurance auto",
+  "received_at": "2026-12-14T10:03:00",
+  "body": "Bonjour,\n\nJe viens d'acheter une voiture d'occasion (Peugeot 208 de 2021) et je souhaiterais souscrire une assurance tous risques. Pouvez-vous me faire une proposition de tarif ?\n\nJe suis conducteur depuis 8 ans, sans sinistre.\n\nMerci d'avance,\nJulien Bernard",
+  "attachments": [],
+  "expected_category": "devis"
+}

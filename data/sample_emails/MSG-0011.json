@@ -1,0 +1,10 @@
+{
+  "id": "MSG-0011",
+  "from_name": "Chloé Roux",
+  "from_email": "chloe.roux@example.org",
+  "subject": "Relevé d'information auto",
+  "received_at": "2026-12-16T11:00:00",
+  "body": "Bonjour,\n\nJe change d'assureur pour ma voiture. Pouvez-vous m'adresser mon relevé d'information ? Mon contrat est le AUT-2021-300122.\n\nMerci,\nChloé Roux",
+  "attachments": [],
+  "expected_category": "attestation"
+}

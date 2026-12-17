@@ -1,0 +1,13 @@
+{
+  "id": "MSG-0006",
+  "from_name": "Lucas Moreau",
+  "from_email": "lucas.moreau@example.com",
+  "subject": "URGENT accident ce matin",
+  "received_at": "2026-12-15T09:30:00",
+  "body": "Bonjour,\n\nJ'ai eu un accident ce matin sur l'autoroute A6, collision avec un autre véhicule. Personne n'est blessé mais ma voiture est immobilisée et je suis sans véhicule. Ma plaque : AB-123-CD. Contrat AUT-2025-220415.\n\nPouvez-vous m'envoyer une dépanneuse et un véhicule de remplacement au plus vite ?\n\nLucas Moreau - 07 98 76 54 32",
+  "attachments": [
+    "constat_A6.pdf",
+    "photo_voiture.jpg"
+  ],
+  "expected_category": "sinistre"
+}

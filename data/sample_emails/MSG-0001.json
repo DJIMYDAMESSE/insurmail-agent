@@ -1,0 +1,13 @@
+{
+  "id": "MSG-0001",
+  "from_name": "Camille Martin",
+  "from_email": "camille.martin@example.com",
+  "subject": "Déclaration de sinistre - dégât des eaux",
+  "received_at": "2026-12-14T09:12:00",
+  "body": "Bonjour,\n\nJe vous écris pour déclarer un dégât des eaux survenu le 12/12/2026 dans mon appartement. Une fuite chez le voisin du dessus a endommagé le plafond de la cuisine. Mon contrat multirisque habitation porte le numéro HAB-2025-004512.\n\nVous trouverez ci-joint les photos et le constat amiable. Les premiers devis de réparation s'élèvent à 2 350 €.\n\nVous pouvez me joindre au 06 12 34 56 78.\n\nCordialement,\nCamille Martin",
+  "attachments": [
+    "photos_plafond.jpg",
+    "constat_amiable.pdf"
+  ],
+  "expected_category": "sinistre"
+}

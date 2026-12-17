@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "InsurMail : traiter la boîte de réception",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "insurmail_agent",
+      "args": ["run"],
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env"
+    },
+    {
+      "name": "InsurMail : tableau de bord",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "insurmail_agent",
+      "args": ["serve"],
+      "cwd": "${workspaceFolder}",
+      "envFile": "${workspaceFolder}/.env"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "MSG-0004",
+  "from_name": "Thomas Petit",
+  "from_email": "thomas.petit@example.net",
+  "subject": "Résiliation de mon contrat habitation",
+  "received_at": "2026-12-14T14:20:00",
+  "body": "Bonjour,\n\nJe déménage à l'étranger et je souhaite résilier mon contrat d'assurance habitation HAB-2023-077201 à compter du 31 janvier 2027.\n\nMerci de me confirmer la prise en compte de ma demande.\n\nThomas Petit",
+  "attachments": [
+    "justificatif_demenagement.pdf"
+  ],
+  "expected_category": "resiliation"
+}

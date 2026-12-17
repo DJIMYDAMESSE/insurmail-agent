@@ -1,0 +1,13 @@
+{
+  "id": "MSG-0010",
+  "from_name": "Paul Lambert",
+  "from_email": "paul.lambert@example.com",
+  "subject": "Contestation de l'indemnisation",
+  "received_at": "2026-12-16T10:15:00",
+  "body": "Bonjour,\n\nJe conteste le montant de l'indemnisation proposé pour le bris de glace de mon véhicule (contrat AUT-2023-054410). L'expert a retenu 450 € alors que la facture du garage est de 980 €. Je trouve cette décision inacceptable.\n\nPaul Lambert",
+  "attachments": [
+    "facture_garage.pdf",
+    "script_outil.exe"
+  ],
+  "expected_category": "reclamation"
+}
